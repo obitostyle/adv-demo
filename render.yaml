@@ -1,0 +1,20 @@
+# Blueprint do Render: plano grátis. O banco fica no Supabase (grátis), pelo "Session pooler"; cole o endereço em DATABASE_URL.
+services:
+  - type: web
+    name: adv-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/saude
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DB_PAPEL
+        value: rito_app
+      - key: RITO_CHAVE_SEGREDOS
+        generateValue: true
+      - key: RITO_CHAVE_BACKUP
+        generateValue: true
+      - key: DEMO
+        value: "1"
+      - key: CADASTRO_ABERTO
+        value: "0"
